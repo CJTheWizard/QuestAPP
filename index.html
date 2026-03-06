@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Code Adventurer — Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06090f;
+    --surface: #0d1321;
+    --surface-alt: #131b2e;
+    --card: #16203a;
+    --border: #1e2d4a;
+    --border-glow: #3b82f6;
+    --text-primary: #dfe6f0;
+    --text-secondary: #8899b4;
+    --text-muted: #566885;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-cyan: #06b6d4;
+    --accent-amber: #f59e0b;
+    --accent-green: #10b981;
+    --xp: #facc15;
+    --font-display: 'Chakra Petch', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── GRID TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(30,45,74,0.15) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(30,45,74,0.15) 60px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(59,130,246,0.15); }
+    50% { box-shadow: 0 0 28px rgba(59,130,246,0.3); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .anim-fade { opacity: 0; animation: fadeUp 0.6s ease forwards; }
+  .anim-d1 { animation-delay: 0.08s; }
+  .anim-d2 { animation-delay: 0.16s; }
+  .anim-d3 { animation-delay: 0.24s; }
+  .anim-d4 { animation-delay: 0.32s; }
+  .anim-d5 { animation-delay: 0.4s; }
+  .anim-d6 { animation-delay: 0.48s; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 60px 24px 44px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 25% 15%, rgba(59,130,246,0.1) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 85%, rgba(139,92,246,0.08) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-icon {
+    font-size: 52px;
+    margin-bottom: 14px;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px rgba(59,130,246,0.4));
+  }
+  .hero h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: var(--text-secondary);
+    font-size: clamp(13px, 2.5vw, 16px);
+    max-width: 560px;
+    margin: 0 auto 24px;
+  }
+  .hero-stats {
+    display: inline-flex;
+    gap: 28px;
+    background: var(--surface-alt);
+    padding: 11px 28px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero-stats strong { font-family: var(--font-mono); }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6,9,15,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 20px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 7px 16px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-pill:hover { border-color: var(--accent-blue); color: var(--text-primary); }
+  .nav-pill.active {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #fff;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 100px;
+    position: relative;
+    z-index: 1;
+  }
+  .section { margin-bottom: 56px; scroll-margin-top: 80px; }
+
+  .section-header { margin-bottom: 28px; }
+  .section-header .label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .section-header .label span.icon { font-size: 28px; }
+  .section-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .section-header h2.grad-cyan {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+    -webkit-background-clip: text;
+  }
+  .section-header h2.grad-pink {
+    background: linear-gradient(135deg, var(--accent-purple), #ec4899);
+    -webkit-background-clip: text;
+  }
+  .section-header h2.grad-fire {
+    background: linear-gradient(135deg, var(--accent-amber), #ef4444);
+    -webkit-background-clip: text;
+  }
+  .section-header .desc {
+    color: var(--text-secondary);
+    font-size: 15px;
+    max-width: 720px;
+    line-height: 1.65;
+  }
+
+  /* ── OVERVIEW CARDS ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .overview-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .overview-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+  }
+  .overview-card .card-icon { font-size: 24px; margin-bottom: 10px; }
+  .overview-card .card-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .overview-card .card-value {
+    font-size: 13px;
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  /* ── CORE LOOP ── */
+  .loop-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .loop-timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 42px;
+  }
+  .loop-number {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    position: relative;
+    z-index: 2;
+  }
+  .loop-line {
+    width: 2px;
+    height: 44px;
+    background: linear-gradient(to bottom, var(--accent-blue), transparent);
+  }
+  .loop-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    flex: 1;
+    margin-bottom: 8px;
+    transition: border-color 0.3s;
+  }
+  .loop-card:hover { border-color: var(--accent-blue); }
+  .loop-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .loop-card-title { font-size: 15px; font-weight: 700; }
+  .loop-xp {
+    font-size: 11px;
+    color: var(--xp);
+    font-weight: 600;
+    font-family: var(--font-mono);
+    background: rgba(250,204,21,0.1);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .loop-card-desc { font-size: 13px; color: var(--text-secondary); }
+  .xp-note {
+    margin-top: 20px;
+    background: rgba(59,130,246,0.06);
+    border: 1px solid rgba(59,130,246,0.18);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .xp-note strong { color: var(--accent-blue); }
+
+  /* ── TIER CARDS ── */
+  .tier-stack { display: flex; flex-direction: column; gap: 14px; }
+  .tier-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .tier-card.open {
+    box-shadow: 0 0 32px rgba(0,0,0,0.4);
+  }
+  .tier-card.tier-1.open { border-color: var(--accent-green); }
+  .tier-card.tier-2.open { border-color: var(--accent-blue); }
+  .tier-card.tier-3.open { border-color: var(--accent-purple); }
+  .tier-card.tier-4.open { border-color: var(--accent-amber); }
+
+  .tier-header {
+    padding: 20px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+    transition: background 0.3s;
+  }
+  .tier-header:hover { background: rgba(255,255,255,0.02); }
+  .tier-header-left { display: flex; align-items: center; gap: 16px; }
+  .tier-badge {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .tier-1 .tier-badge { background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan)); }
+  .tier-2 .tier-badge { background: linear-gradient(135deg, var(--accent-blue), #6366f1); }
+  .tier-3 .tier-badge { background: linear-gradient(135deg, var(--accent-purple), #ec4899); }
+  .tier-4 .tier-badge { background: linear-gradient(135deg, var(--accent-amber), #ef4444); }
+
+  .tier-meta-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 2px;
+  }
+  .tier-1 .tier-meta-label { color: var(--accent-green); }
+  .tier-2 .tier-meta-label { color: var(--accent-blue); }
+  .tier-3 .tier-meta-label { color: var(--accent-purple); }
+  .tier-4 .tier-meta-label { color: var(--accent-amber); }
+
+  .tier-meta-title { font-size: 19px; font-weight: 700; }
+  .tier-header-right { display: flex; align-items: center; gap: 14px; }
+  .tier-xp-range {
+    font-size: 12px;
+    color: var(--xp);
+    font-weight: 600;
+    font-family: var(--font-mono);
+  }
+  .tier-chevron {
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+  }
+  .tier-card.open .tier-chevron { transform: rotate(180deg); }
+
+  .tier-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+  .tier-card.open .tier-body { max-height: 900px; }
+  .tier-body-inner { padding: 0 24px 24px; }
+  .tier-desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+  }
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .skill-node {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .skill-node:hover { border-color: rgba(255,255,255,0.1); transform: translateY(-1px); }
+  .skill-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .tier-1 .skill-name { color: var(--accent-green); }
+  .tier-2 .skill-name { color: var(--accent-blue); }
+  .tier-3 .skill-name { color: var(--accent-purple); }
+  .tier-4 .skill-name { color: var(--accent-amber); }
+  .skill-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  .capstone-box {
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .tier-1 .capstone-box { background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.2); }
+  .tier-2 .capstone-box { background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.2); }
+  .tier-3 .capstone-box { background: rgba(139,92,246,0.07); border: 1px solid rgba(139,92,246,0.2); }
+  .tier-4 .capstone-box { background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.2); }
+  .capstone-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+  .tier-1 .capstone-label { color: var(--accent-green); }
+  .tier-2 .capstone-label { color: var(--accent-blue); }
+  .tier-3 .capstone-label { color: var(--accent-purple); }
+  .tier-4 .capstone-label { color: var(--accent-amber); }
+  .capstone-text { font-size: 13px; color: var(--text-primary); line-height: 1.6; }
+
+  /* ── VIBECODING ── */
+  .vibe-stack { display: flex; flex-direction: column; gap: 14px; }
+  .vibe-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .vibe-card:hover { transform: translateX(4px); }
+  .vibe-card:nth-child(1) { border-left: 4px solid var(--accent-blue); }
+  .vibe-card:nth-child(2) { border-left: 4px solid var(--accent-purple); }
+  .vibe-card:nth-child(3) { border-left: 4px solid var(--accent-cyan); }
+  .vibe-card:nth-child(4) { border-left: 4px solid var(--accent-amber); }
+  .vibe-card:nth-child(5) { border-left: 4px solid var(--accent-green); }
+  .vibe-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .vibe-card:nth-child(1) .vibe-title { color: var(--accent-blue); }
+  .vibe-card:nth-child(2) .vibe-title { color: var(--accent-purple); }
+  .vibe-card:nth-child(3) .vibe-title { color: var(--accent-cyan); }
+  .vibe-card:nth-child(4) .vibe-title { color: var(--accent-amber); }
+  .vibe-card:nth-child(5) .vibe-title { color: var(--accent-green); }
+  .vibe-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+  /* ── TECH STACK ── */
+  .stack-table {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .stack-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .stack-row:last-child { border-bottom: none; }
+  .stack-row:hover { background: rgba(255,255,255,0.015); }
+  .stack-label-cell {
+    padding: 16px 18px;
+    background: var(--surface-alt);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stack-layer {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .stack-tech {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    font-family: var(--font-mono);
+  }
+  .stack-reason {
+    padding: 16px 18px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+  }
+  .stack-note {
+    margin-top: 16px;
+    background: rgba(6,182,212,0.06);
+    border: 1px solid rgba(6,182,212,0.18);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .stack-note strong { color: var(--accent-cyan); }
+
+  /* ── ENGAGEMENT ── */
+  .engage-stack { display: flex; flex-direction: column; gap: 18px; }
+  .engage-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .engage-card:hover { transform: translateY(-2px); }
+  .engage-banner { padding: 22px 26px; }
+  .engage-card:nth-child(1) .engage-banner { background: linear-gradient(135deg, var(--accent-amber), #ef4444); }
+  .engage-card:nth-child(2) .engage-banner { background: linear-gradient(135deg, var(--accent-purple), #ec4899); }
+  .engage-card:nth-child(3) .engage-banner { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); }
+  .engage-banner-icon { font-size: 30px; margin-bottom: 6px; }
+  .engage-banner-title { font-size: 22px; font-weight: 800; color: #fff; }
+  .engage-banner-sub { font-size: 13px; color: rgba(255,255,255,0.75); font-weight: 500; }
+  .engage-body { padding: 22px 26px; }
+  .engage-body p { font-size: 14px; color: var(--text-primary); line-height: 1.7; margin-bottom: 14px; }
+  .engage-why {
+    background: var(--surface-alt);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .engage-card:nth-child(1) .engage-why { border-left: 3px solid var(--accent-amber); }
+  .engage-card:nth-child(2) .engage-why { border-left: 3px solid var(--accent-purple); }
+  .engage-card:nth-child(3) .engage-why { border-left: 3px solid var(--accent-cyan); }
+  .engage-why strong:first-child { display: inline; }
+  .engage-card:nth-child(1) .engage-why strong { color: var(--accent-amber); }
+  .engage-card:nth-child(2) .engage-why strong { color: var(--accent-purple); }
+  .engage-card:nth-child(3) .engage-why strong { color: var(--accent-cyan); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 44px 0 0;
+    border-top: 1px solid var(--border);
+  }
+  .footer-icon { font-size: 30px; margin-bottom: 12px; }
+  .footer h3 {
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .footer p { font-size: 13px; color: var(--text-muted); max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero-stats { gap: 14px; font-size: 12px; padding: 10px 18px; }
+    .stack-row { grid-template-columns: 1fr; }
+    .stack-label-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    .tier-header-right .tier-xp-range { display: none; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .overview-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="hero-icon">⚔️</div>
+  <h1>THE CODE ADVENTURER</h1>
+  <p>A gamified roadmap from first line of code to Junior Engineer.<br>AI-augmented learning. Real projects. Ship or it didn't happen.</p>
+  <div class="hero-stats">
+    <span><strong style="color:var(--xp)">⚡ 25,000</strong> XP to master</span>
+    <span><strong style="color:var(--accent-purple)">50</strong> Levels</span>
+    <span><strong style="color:var(--accent-green)">4</strong> Tiers</span>
+  </div>
+</header>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="nav" id="nav">
+  <button class="nav-pill active" data-target="overview">🗺️ Overview</button>
+  <button class="nav-pill" data-target="core-loop">🔄 Core Loop</button>
+  <button class="nav-pill" data-target="skill-tree">🌳 Skill Tree</button>
+  <button class="nav-pill" data-target="vibecoding">🧠 Vibecoding</button>
+  <button class="nav-pill" data-target="tech-stack">⚙️ Tech Stack</button>
+  <button class="nav-pill" data-target="engagement">🔥 Engagement</button>
+</nav>
+
+<!-- ═══════════ CONTENT ═══════════ -->
+<main class="content">
+
+  <!-- ── OVERVIEW ── -->
+  <section class="section anim-fade" id="overview">
+    <div class="section-header">
+      <div class="label"><span class="icon">🗺️</span><h2>Project Overview</h2></div>
+      <p class="desc">The Code Adventurer turns the long road to becoming a software engineer into an RPG. Every lesson is a quest, every project is a boss fight, and AI is the enchanted weapon you learn to wield — not a cheat code.</p>
+    </div>
+    <div class="overview-grid">
+      <div class="overview-card anim-fade anim-d1">
+        <div class="card-icon">🎯</div>
+        <div class="card-label">Target User</div>
+        <div class="card-value">High school students (14–18) aiming for a career in software engineering</div>
+      </div>
+      <div class="overview-card anim-fade anim-d2">
+        <div class="card-icon">⏱️</div>
+        <div class="card-label">Time to Complete</div>
+        <div class="card-value">12–18 months at 30–60 min/day</div>
+      </div>
+      <div class="overview-card anim-fade anim-d3">
+        <div class="card-icon">🚀</div>
+        <div class="card-label">Outcome</div>
+        <div class="card-value">Portfolio-ready, with shipped projects and real GitHub activity</div>
+      </div>
+      <div class="overview-card anim-fade anim-d4">
+        <div class="card-icon">🧠</div>
+        <div class="card-label">Core Differentiator</div>
+        <div class="card-value">AI-first curriculum: vibecoding as a primary skill, not an afterthought</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CORE LOOP ── -->
+  <section class="section" id="core-loop">
+    <div class="section-header">
+      <div class="label"><span class="icon">🔄</span><h2 class="grad-cyan">The Core Loop</h2></div>
+      <p class="desc">This is the daily engagement cycle — the heartbeat of the app. Each session follows this 5-step rhythm, designed to take 30–60 minutes and leave the user feeling measurable progress.</p>
+    </div>
+
+    <div class="loop-step">
+      <div class="loop-timeline"><div class="loop-number">1</div><div class="loop-line"></div></div>
+      <div class="loop-card">
+        <div class="loop-card-head"><span class="loop-card-title">⚔️ Daily Quest</span><span class="loop-xp">⚡ 50–150 XP</span></div>
+        <div class="loop-card-desc">Open the app → receive a personalized challenge based on your current skill node.</div>
+      </div>
+    </div>
+    <div class="loop-step">
+      <div class="loop-timeline"><div class="loop-number">2</div><div class="loop-line"></div></div>
+      <div class="loop-card">
+        <div class="loop-card-head"><span class="loop-card-title">🧠 Learn & Build</span><span class="loop-xp">⚡ 100–300 XP</span></div>
+        <div class="loop-card-desc">Work through the interactive lesson. Write real code in the sandbox with AI assistance.</div>
+      </div>
+    </div>
+    <div class="loop-step">
+      <div class="loop-timeline"><div class="loop-number">3</div><div class="loop-line"></div></div>
+      <div class="loop-card">
+        <div class="loop-card-head"><span class="loop-card-title">⭐ AI Review</span><span class="loop-xp">⚡ 50–200 XP</span></div>
+        <div class="loop-card-desc">Submit your code. The AI tutor reviews it, scores your prompt quality, and gives actionable feedback.</div>
+      </div>
+    </div>
+    <div class="loop-step">
+      <div class="loop-timeline"><div class="loop-number">4</div><div class="loop-line"></div></div>
+      <div class="loop-card">
+        <div class="loop-card-head"><span class="loop-card-title">📜 Reflect & Log</span><span class="loop-xp">⚡ 25 XP</span></div>
+        <div class="loop-card-desc">Write a 2-sentence "Adventure Log" entry: what you learned and what confused you. This trains metacognition.</div>
+      </div>
+    </div>
+    <div class="loop-step">
+      <div class="loop-timeline"><div class="loop-number">5</div></div>
+      <div class="loop-card">
+        <div class="loop-card-head"><span class="loop-card-title">🚀 Level Up Check</span><span class="loop-xp">⚡ Varies</span></div>
+        <div class="loop-card-desc">Hit an XP threshold → unlock a new skill node, badge, or tier. Capstone projects gate major tier transitions.</div>
+      </div>
+    </div>
+
+    <div class="xp-note">
+      <strong>⭐ XP Philosophy:</strong> XP is earned through demonstrated understanding, not just task completion. Code quality, prompt craftsmanship, and the Adventure Log reflection all contribute. A student who writes a thoughtful explanation of a bug they fixed earns more than one who just pastes AI output.
+    </div>
+  </section>
+
+  <!-- ── SKILL TREE ── -->
+  <section class="section" id="skill-tree">
+    <div class="section-header">
+      <div class="label"><span class="icon">🌳</span><h2 class="grad-pink">The Skill Tree</h2></div>
+      <p class="desc">A 4-tier curriculum from zero to portfolio-ready. Each tier unlocks after completing the previous tier's capstone project — no shortcuts. Click any tier to explore its skill nodes.</p>
+    </div>
+
+    <div class="tier-stack">
+      <!-- TIER 1 -->
+      <div class="tier-card tier-1 open" data-tier="1">
+        <div class="tier-header" onclick="toggleTier(this)">
+          <div class="tier-header-left">
+            <div class="tier-badge">📜</div>
+            <div>
+              <div class="tier-meta-label">Tier 1 · Levels 1–12</div>
+              <div class="tier-meta-title">Novice Coder</div>
+            </div>
+          </div>
+          <div class="tier-header-right">
+            <span class="tier-xp-range">⚡ 0 – 2,400 XP</span>
+            <span class="tier-chevron">▾</span>
+          </div>
+        </div>
+        <div class="tier-body">
+          <div class="tier-body-inner">
+            <p class="tier-desc">You learn to think like a programmer. Variables, loops, functions, and your first real projects — built with AI as your co-pilot from Day 1.</p>
+            <div class="skill-grid">
+              <div class="skill-node"><div class="skill-name">✅ Prompt Foundations</div><div class="skill-desc">Learn to talk to AI: write clear, structured prompts to generate and debug code.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Python Fundamentals</div><div class="skill-desc">Variables, types, conditionals, loops, functions — the grammar of code.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ HTML/CSS Basics</div><div class="skill-desc">Build your first web pages. Structure, style, and publish something real.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Version Control (Git)</div><div class="skill-desc">Save your work like a pro. Commits, branches, and GitHub repos.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ CLI Navigation</div><div class="skill-desc">Master the terminal. Files, directories, and running scripts.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Debugging 101</div><div class="skill-desc">Read error messages. Use AI to diagnose, but always understand the fix.</div></div>
+            </div>
+            <div class="capstone-box">
+              <div class="capstone-label">🏅 Capstone Project</div>
+              <div class="capstone-text">Build and deploy a personal portfolio website using HTML/CSS/JS, with AI assistance for styling and debugging.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIER 2 -->
+      <div class="tier-card tier-2" data-tier="2">
+        <div class="tier-header" onclick="toggleTier(this)">
+          <div class="tier-header-left">
+            <div class="tier-badge">🛠️</div>
+            <div>
+              <div class="tier-meta-label">Tier 2 · Levels 13–25</div>
+              <div class="tier-meta-title">Apprentice Builder</div>
+            </div>
+          </div>
+          <div class="tier-header-right">
+            <span class="tier-xp-range">⚡ 2,400 – 6,000 XP</span>
+            <span class="tier-chevron">▾</span>
+          </div>
+        </div>
+        <div class="tier-body">
+          <div class="tier-body-inner">
+            <p class="tier-desc">You start building real applications. Databases, APIs, and full-stack thinking. AI becomes your pair-programming partner.</p>
+            <div class="skill-grid">
+              <div class="skill-node"><div class="skill-name">✅ JavaScript & DOM</div><div class="skill-desc">Make web pages interactive. Events, state, and dynamic rendering.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ React Fundamentals</div><div class="skill-desc">Components, props, state, hooks — the modern frontend framework.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ REST APIs & Fetch</div><div class="skill-desc">Connect to the world. Consume APIs, handle data, build integrations.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ SQL & Databases</div><div class="skill-desc">Store and query data. Relational models, joins, and schema design.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Node.js & Express</div><div class="skill-desc">Build your own backend. Routes, middleware, and server logic.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ AI Pair Programming</div><div class="skill-desc">Use Copilot/Claude effectively. Review, refactor, and own the code.</div></div>
+            </div>
+            <div class="capstone-box">
+              <div class="capstone-label">🏅 Capstone Project</div>
+              <div class="capstone-text">Ship a full-stack CRUD app (e.g., a task manager or study planner) with authentication and a database.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIER 3 -->
+      <div class="tier-card tier-3" data-tier="3">
+        <div class="tier-header" onclick="toggleTier(this)">
+          <div class="tier-header-left">
+            <div class="tier-badge">🧠</div>
+            <div>
+              <div class="tier-meta-label">Tier 3 · Levels 26–38</div>
+              <div class="tier-meta-title">Code Mage</div>
+            </div>
+          </div>
+          <div class="tier-header-right">
+            <span class="tier-xp-range">⚡ 6,000 – 12,000 XP</span>
+            <span class="tier-chevron">▾</span>
+          </div>
+        </div>
+        <div class="tier-body">
+          <div class="tier-body-inner">
+            <p class="tier-desc">You enter the realm of intelligent systems. Machine learning, data pipelines, and building AI-powered features into your own apps.</p>
+            <div class="skill-grid">
+              <div class="skill-node"><div class="skill-name">✅ Data Structures & Algorithms</div><div class="skill-desc">Arrays, trees, graphs, sorting, searching — the core of CS thinking.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Python for Data Science</div><div class="skill-desc">Pandas, NumPy, matplotlib. Wrangle data, visualize insights.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Intro to ML</div><div class="skill-desc">Supervised/unsupervised learning. Train your first model with scikit-learn.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ LLM API Integration</div><div class="skill-desc">Build apps that call OpenAI/Anthropic APIs. Prompt engineering at scale.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ System Design Basics</div><div class="skill-desc">How do large apps work? Caching, load balancing, microservices.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Testing & CI/CD</div><div class="skill-desc">Write tests. Automate deploys. Ship with confidence.</div></div>
+            </div>
+            <div class="capstone-box">
+              <div class="capstone-label">🏅 Capstone Project</div>
+              <div class="capstone-text">Build an AI-powered web app (e.g., a study buddy that uses an LLM to quiz you on any topic).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIER 4 -->
+      <div class="tier-card tier-4" data-tier="4">
+        <div class="tier-header" onclick="toggleTier(this)">
+          <div class="tier-header-left">
+            <div class="tier-badge">🚀</div>
+            <div>
+              <div class="tier-meta-label">Tier 4 · Levels 39–50</div>
+              <div class="tier-meta-title">Junior Engineer</div>
+            </div>
+          </div>
+          <div class="tier-header-right">
+            <span class="tier-xp-range">⚡ 12,000 – 25,000 XP</span>
+            <span class="tier-chevron">▾</span>
+          </div>
+        </div>
+        <div class="tier-body">
+          <div class="tier-body-inner">
+            <p class="tier-desc">You're portfolio-ready. Open source contributions, technical interviews, and launching a capstone project that proves you can ship real software.</p>
+            <div class="skill-grid">
+              <div class="skill-node"><div class="skill-name">✅ TypeScript</div><div class="skill-desc">Type-safe JavaScript. Interfaces, generics, and professional-grade code.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Cloud & Deployment</div><div class="skill-desc">AWS/Vercel/Railway. Deploy, monitor, and scale your applications.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Open Source Contribution</div><div class="skill-desc">Read real codebases. Submit PRs. Collaborate with strangers on GitHub.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Technical Interviews</div><div class="skill-desc">LeetCode patterns, behavioral prep, and system design walkthroughs.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Advanced AI Engineering</div><div class="skill-desc">RAG, fine-tuning, embeddings, vector DBs — build production AI features.</div></div>
+              <div class="skill-node"><div class="skill-name">✅ Capstone: Ship It</div><div class="skill-desc">Design, build, and launch a polished project. Write the README. Own the demo.</div></div>
+            </div>
+            <div class="capstone-box">
+              <div class="capstone-label">🏅 Capstone Project</div>
+              <div class="capstone-text">Launch a production-quality project with users, a public GitHub repo, and a live demo. Present it as a portfolio piece.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VIBECODING ── -->
+  <section class="section" id="vibecoding">
+    <div class="section-header">
+      <div class="label"><span class="icon">🧠</span><h2>The "Vibecoding" Philosophy</h2></div>
+      <p class="desc">Vibecoding means using AI to amplify your thinking, not outsource it. The app teaches students to wield AI like a power tool — precise, intentional, and always with the human in the driver's seat. Here are the five operating principles baked into every lesson:</p>
+    </div>
+    <div class="vibe-stack">
+      <div class="vibe-card">
+        <div class="vibe-title">1. Prompt → Predict → Verify</div>
+        <div class="vibe-desc">Before running AI-generated code, students must write what they THINK it will do. If their prediction is wrong, they must explain the gap. This builds the mental model AI can't give you.</div>
+      </div>
+      <div class="vibe-card">
+        <div class="vibe-title">2. The 70/30 Rule</div>
+        <div class="vibe-desc">At Tier 1, AI can write ~70% of the code while you learn patterns. By Tier 4, YOU write 70% and use AI for optimization, edge cases, and code review. The ratio intentionally inverts as you level up.</div>
+      </div>
+      <div class="vibe-card">
+        <div class="vibe-title">3. Prompt Craftsmanship Score</div>
+        <div class="vibe-desc">Every AI interaction is scored on prompt quality — clarity, specificity, and context. Vague prompts ("make it work") score low. Precise prompts ("refactor this function to use a hash map for O(1) lookup") score high and earn bonus XP.</div>
+      </div>
+      <div class="vibe-card">
+        <div class="vibe-title">4. The Blackout Challenge</div>
+        <div class="vibe-desc">Periodically, AI assistance is disabled for a quest. Students must solve problems from first principles. This prevents over-reliance and reveals genuine understanding gaps — which then become the next learning focus.</div>
+      </div>
+      <div class="vibe-card">
+        <div class="vibe-title">5. Show Your Work</div>
+        <div class="vibe-desc">Students submit prompt chains alongside code. The community can see HOW you used AI, not just WHAT you built. The best vibecoding workflows get featured and earn "Prompt Architect" badges.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TECH STACK ── -->
+  <section class="section" id="tech-stack">
+    <div class="section-header">
+      <div class="label"><span class="icon">⚙️</span><h2 class="grad-cyan">MVP Tech Stack</h2></div>
+      <p class="desc">Optimized for speed-to-market. A solo developer or small team can ship V1 in 8–12 weeks using this stack. Every choice prioritizes "ship fast, iterate faster."</p>
+    </div>
+    <div class="stack-table">
+      <div class="stack-row">
+        <div class="stack-label-cell"><div class="stack-layer">Frontend</div><div class="stack-tech">React Native (Expo)</div></div>
+        <div class="stack-reason">Ship to iOS + Web from one codebase. Expo's managed workflow = fast MVP iteration.</div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-label-cell"><div class="stack-layer">Backend</div><div class="stack-tech">Supabase</div></div>
+        <div class="stack-reason">Instant auth, Postgres database, and real-time subscriptions. No server management needed.</div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-label-cell"><div class="stack-layer">AI Engine</div><div class="stack-tech">Claude API</div></div>
+        <div class="stack-reason">Powers the adaptive curriculum, code review, prompt coaching, and the vibecoding tutor.</div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-label-cell"><div class="stack-layer">Code Sandbox</div><div class="stack-tech">Sandpack</div></div>
+        <div class="stack-reason">In-browser code editor and execution. Students write, run, and see results instantly.</div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-label-cell"><div class="stack-layer">Gamification</div><div class="stack-tech">Custom + Supabase</div></div>
+        <div class="stack-reason">XP, badges, streaks, and leaderboards stored in Postgres. Real-time updates via subscriptions.</div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-label-cell"><div class="stack-layer">Hosting</div><div class="stack-tech">Vercel + EAS</div></div>
+        <div class="stack-reason">Vercel for web, EAS for iOS builds. Both deploy from Git pushes.</div>
+      </div>
+    </div>
+    <div class="stack-note">
+      <strong>🛠️ Why this stack?</strong> Supabase eliminates backend boilerplate. Expo ships to both platforms from one codebase. Sandpack gives you a code playground without building one from scratch. And Claude's API powers the adaptive tutor, code reviewer, and prompt coach — the three AI features that make this app fundamentally different from a static course.
+    </div>
+  </section>
+
+  <!-- ── ENGAGEMENT ── -->
+  <section class="section" id="engagement">
+    <div class="section-header">
+      <div class="label"><span class="icon">🔥</span><h2 class="grad-fire">Engagement Mechanics</h2></div>
+      <p class="desc">Three features specifically designed to keep a high schooler coming back for months. Each one creates a different type of motivation: personal mastery, social belonging, and purpose through teaching.</p>
+    </div>
+    <div class="engage-stack">
+      <div class="engage-card">
+        <div class="engage-banner">
+          <div class="engage-banner-icon">🔥</div>
+          <div class="engage-banner-title">The Forge</div>
+          <div class="engage-banner-sub">Daily Build Challenges</div>
+        </div>
+        <div class="engage-body">
+          <p>Every day, The Forge presents a 15-minute micro-challenge tied to your current skill level. Streak bonuses multiply your XP — 7 days = 2x, 30 days = 5x. Miss a day? Your streak cools but never fully resets (it drops by 3 days instead of zeroing out, reducing anxiety while keeping stakes real).</p>
+          <div class="engage-why"><strong>Why it works: </strong>Challenges range from "Fix this broken function" to "Build a component that does X using AI." The twist: you submit both your solution AND the prompts you used, so others can learn your vibecoding workflow.</div>
+        </div>
+      </div>
+      <div class="engage-card">
+        <div class="engage-banner">
+          <div class="engage-banner-icon">🛡️</div>
+          <div class="engage-banner-title">Guild Wars</div>
+          <div class="engage-banner-sub">Team-Based Hackathons</div>
+        </div>
+        <div class="engage-body">
+          <p>Every month, players form 4-person Guilds for a weekend hackathon. Guilds compete to build the best project around a surprise theme (e.g., "Build something that helps your school"). Winners earn exclusive badges + XP boosts for the entire next month.</p>
+          <div class="engage-why"><strong>Why it works: </strong>This creates social accountability and real collaboration skills. Players learn Git workflows, code reviews, and how to divide work — the actual skills a junior engineer needs on Day 1 at a job.</div>
+        </div>
+      </div>
+      <div class="engage-card">
+        <div class="engage-banner">
+          <div class="engage-banner-icon">💎</div>
+          <div class="engage-banner-title">The Mentor Map</div>
+          <div class="engage-banner-sub">Teach-to-Earn System</div>
+        </div>
+        <div class="engage-body">
+          <p>Once you master a skill, you can unlock "Mentor Mode" for that topic. Answer questions from lower-level players, review their code, or create mini-tutorials. Teaching earns 1.5x XP because explaining things is the deepest form of understanding.</p>
+          <div class="engage-why"><strong>Why it works: </strong>This creates a self-sustaining community. Advanced players feel valued, beginners get help from near-peers (often more effective than expert instruction), and everyone reinforces their knowledge through teaching.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <div class="footer">
+    <div class="footer-icon">⚔️</div>
+    <h3>Ready to build this?</h3>
+    <p>This roadmap is your blueprint. The next step is to open a repo, scaffold the Expo project, connect Supabase, and start building Tier 1. Ship the first quest. Then the next. That's the whole game.</p>
+  </div>
+
+</main>
+
+<script>
+  // ── NAV PILLS ──
+  document.querySelectorAll('.nav-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const target = document.getElementById(pill.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // ── SCROLL SPY ──
+  const sections = document.querySelectorAll('.section');
+  const pills = document.querySelectorAll('.nav-pill');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        pills.forEach(p => p.classList.remove('active'));
+        const match = document.querySelector(`.nav-pill[data-target="${entry.target.id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // ── TIER ACCORDION ──
+  function toggleTier(header) {
+    const card = header.closest('.tier-card');
+    const wasOpen = card.classList.contains('open');
+    // close all
+    document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('open'));
+    // toggle
+    if (!wasOpen) card.classList.add('open');
+  }
+
+  // ── SCROLL REVEAL ──
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.loop-step, .vibe-card, .engage-card, .overview-card, .tier-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    revealObserver.observe(el);
+  });
+</script>
+</body>
+</html>
